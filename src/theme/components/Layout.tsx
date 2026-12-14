@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { ConsentBanner, ConsentSettingsButton, Link, PoweredBy, PreviewBanner, SearchField, StoreLogo, useCart, useCollections, useMenu, useStorefront, useWishlist, type MenuItem } from '@shopevy/storefront-core/theme'
 import { Menu } from './interactive/Menu'
 import { NavItem } from './interactive/NavItem'
+import { Ornament } from './Ornament'
 import { layout as styles } from './styles/layout'
 
 export const Layout = ({ children }: { children: ReactNode }) => {
@@ -76,11 +77,14 @@ export const Layout = ({ children }: { children: ReactNode }) => {
       </header>
       <main className={styles.main}>{children}</main>
       <footer className={styles.footer}>
+        <div className={styles.crest}>
+          <p className={styles.footerBrand}>
+            <StoreLogo className={styles.footerLogo} />
+          </p>
+          <Ornament className={styles.ornament} />
+        </div>
         <div className={styles.columns}>
           <div className={styles.about}>
-            <p className={styles.footerBrand}>
-              <StoreLogo className={styles.footerLogo} />
-            </p>
             {store.tagline ? <p className={styles.note}>{store.tagline}</p> : null}
             <p className={styles.note}>{store.description || t('common.footer.note')}</p>
             {store.contactEmail ? <p className={styles.contact}>{store.contactEmail}</p> : null}
